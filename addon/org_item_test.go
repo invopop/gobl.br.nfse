@@ -39,6 +39,16 @@ func TestItemValidation(t *testing.T) {
 			},
 		},
 		{
+			name: "valid Simples Nacional activity",
+			item: &org.Item{
+				Name: "Test Service",
+				Ext: tax.ExtensionsOf(cbc.CodeMap{
+					addon.ExtKeyService:         "12345678",
+					addon.ExtKeySimplesActivity: "07",
+				}),
+			},
+		},
+		{
 			name: "nil item",
 			item: nil,
 		},
@@ -99,6 +109,17 @@ func TestItemValidation(t *testing.T) {
 				}),
 			},
 			err: "item extensions 'br-nfse-operation', 'br-nfse-tax-status', and 'br-nfse-tax-class' must all be present or all absent",
+		},
+		{
+			name: "invalid Simples Nacional activity",
+			item: &org.Item{
+				Name: "Test Service",
+				Ext: tax.ExtensionsOf(cbc.CodeMap{
+					addon.ExtKeyService:         "12345678",
+					addon.ExtKeySimplesActivity: "15",
+				}),
+			},
+			err: "item extension 'br-nfse-simples-activity' must be a valid code",
 		},
 	}
 
