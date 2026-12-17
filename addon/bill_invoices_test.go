@@ -274,6 +274,18 @@ func TestSuppliersValidation(t *testing.T) {
 		if assert.Error(t, err) {
 			assert.NotContains(t, err.Error(), "br-nfse-simples-regime")
 		}
+
+		sup.Ext = sup.Ext.Set(addon.ExtKeySimplesIBSCBSRegime, "4")
+		err = rules.Validate(inv, withAddonContext())
+		if assert.Error(t, err) {
+			assert.Contains(t, err.Error(), "supplier extension 'br-nfse-simples-ibscbs-regime' must be a valid code")
+		}
+
+		sup.Ext = sup.Ext.Set(addon.ExtKeySimplesIBSCBSRegime, "1")
+		err = rules.Validate(inv, withAddonContext())
+		if assert.Error(t, err) {
+			assert.NotContains(t, err.Error(), "br-nfse-simples-ibscbs-regime")
+		}
 	})
 }
 
