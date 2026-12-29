@@ -1,0 +1,146 @@
+{
+	"$schema": "https://gobl.org/draft-0/envelope",
+	"head": {
+		"uuid": "8a51fd30-2a27-11ee-be56-0242ac120002",
+		"dig": {
+			"alg": "sha256",
+			"val": "0df764528b3e7e9f7e2597b3dc677a9c5302be74ac09c9248eb23bc509983982"
+		}
+	},
+	"doc": {
+		"$schema": "https://gobl.org/draft-0/bill/invoice",
+		"$regime": "BR",
+		"$addons": [
+			"br-nfse-v1"
+		],
+		"uuid": "01a33289-f900-7fb4-814f-5b9d8afa7a38",
+		"type": "standard",
+		"series": "1",
+		"code": "140",
+		"issue_date": "2027-01-20",
+		"currency": "BRL",
+		"supplier": {
+			"name": "Vale Sistemas Ltda.",
+			"tax_id": {
+				"country": "BR",
+				"code": "55263640000186"
+			},
+			"identities": [
+				{
+					"key": "br-nfse-municipal-reg",
+					"code": "45678901234567"
+				}
+			],
+			"addresses": [
+				{
+					"num": "1500",
+					"street": "Avenida São João",
+					"locality": "Jardim Esplanada II",
+					"region": "São José dos Campos",
+					"state": "SP",
+					"code": "12242-840",
+					"country": "BR"
+				}
+			],
+			"emails": [
+				{
+					"addr": "vale@example.com"
+				}
+			],
+			"ext": {
+				"br-ibge-municipality": "3549904",
+				"br-nfse-fiscal-incentive": "2",
+				"br-nfse-simples": "1",
+				"br-nfse-simples-ibscbs-regime": "1",
+				"br-nfse-simples-regime": "1"
+			}
+		},
+		"customer": {
+			"name": "Inovação Digital Ltda.",
+			"tax_id": {
+				"country": "BR",
+				"code": "80723400000164"
+			},
+			"addresses": [
+				{
+					"num": "200",
+					"street": "Avenida Paulista",
+					"street_extra": "Andar 15",
+					"locality": "Bela Vista",
+					"region": "São Paulo",
+					"state": "SP",
+					"code": "01310-100",
+					"country": "BR"
+				}
+			]
+		},
+		"lines": [
+			{
+				"i": 1,
+				"quantity": "10",
+				"item": {
+					"name": "Software development",
+					"price": "50.00",
+					"ext": {
+						"br-nfse-nbs": "1.1502.20.00",
+						"br-nfse-operation": "100301",
+						"br-nfse-service": "010101",
+						"br-nfse-simples-activity": "09",
+						"br-nfse-tax-class": "000001",
+						"br-nfse-tax-status": "000"
+					}
+				},
+				"sum": "500.00",
+				"taxes": [
+					{
+						"cat": "ISS",
+						"percent": "2%",
+						"ext": {
+							"br-nfse-iss-liability": "1"
+						}
+					}
+				],
+				"total": "500.00"
+			}
+		],
+		"charges": [
+			{
+				"i": 1,
+				"key": "tax",
+				"informative": true,
+				"percent": "6.5%",
+				"amount": "32.50",
+				"ext": {
+					"br-nfse-tax-estimate": "simples"
+				}
+			}
+		],
+		"totals": {
+			"sum": "500.00",
+			"total": "500.00",
+			"taxes": {
+				"categories": [
+					{
+						"code": "ISS",
+						"informative": true,
+						"rates": [
+							{
+								"ext": {
+									"br-nfse-iss-liability": "1"
+								},
+								"base": "500.00",
+								"percent": "2%",
+								"amount": "10.00"
+							}
+						],
+						"amount": "10.00"
+					}
+				],
+				"sum": "0.00"
+			},
+			"tax": "0.00",
+			"total_with_tax": "500.00",
+			"payable": "500.00"
+		}
+	}
+}
