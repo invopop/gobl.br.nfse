@@ -11,21 +11,23 @@ import (
 
 // Brazilian extension keys required to issue NFS-e documents
 const (
-	ExtKeyCNAE            = "br-nfse-cnae"
-	ExtKeyNBS             = "br-nfse-nbs"
-	ExtKeyFiscalIncentive = "br-nfse-fiscal-incentive"
-	ExtKeyISSLiability    = "br-nfse-iss-liability"
-	ExtKeyISSImmunity     = "br-nfse-iss-immunity"
-	ExtKeyService         = "br-nfse-service"
-	ExtKeySimples         = "br-nfse-simples"
-	ExtKeySimplesRegime   = "br-nfse-simples-regime"
-	ExtKeySpecialRegime   = "br-nfse-special-regime"
-	ExtKeyOperation       = "br-nfse-operation"
-	ExtKeyTaxStatus       = "br-nfse-tax-status"
-	ExtKeyTaxClass        = "br-nfse-tax-class"
-	ExtKeySupplyMode      = "br-nfse-supply-mode"
-	ExtKeyRelationship    = "br-nfse-relationship"
-	ExtKeyTaxEstimate     = "br-nfse-tax-estimate"
+	ExtKeyCNAE                = "br-nfse-cnae"
+	ExtKeyNBS                 = "br-nfse-nbs"
+	ExtKeyFiscalIncentive     = "br-nfse-fiscal-incentive"
+	ExtKeyISSLiability        = "br-nfse-iss-liability"
+	ExtKeyISSImmunity         = "br-nfse-iss-immunity"
+	ExtKeyService             = "br-nfse-service"
+	ExtKeySimples             = "br-nfse-simples"
+	ExtKeySimplesRegime       = "br-nfse-simples-regime"
+	ExtKeySimplesIBSCBSRegime = "br-nfse-simples-ibscbs-regime"
+	ExtKeySimplesActivity     = "br-nfse-simples-activity"
+	ExtKeySpecialRegime       = "br-nfse-special-regime"
+	ExtKeyOperation           = "br-nfse-operation"
+	ExtKeyTaxStatus           = "br-nfse-tax-status"
+	ExtKeyTaxClass            = "br-nfse-tax-class"
+	ExtKeySupplyMode          = "br-nfse-supply-mode"
+	ExtKeyRelationship        = "br-nfse-relationship"
+	ExtKeyTaxEstimate         = "br-nfse-tax-estimate"
 )
 
 // Tax estimate codes
@@ -405,6 +407,164 @@ var extensions = []*cbc.Definition{
 					i18n.PT: "Anexo I - Leiaute DPS e NFS-e v1.01",
 				},
 				URL: "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo_i-sefin_adn-dps_nfse-snnfse-v1-01-20260209.xlsx",
+			},
+		},
+	},
+	{
+		Key: ExtKeySimplesIBSCBSRegime,
+		Name: i18n.String{
+			i18n.EN: "Simples Nacional IBS/CBS Assessment Regime",
+			i18n.PT: "Regime de Apuração Tributária pelo Simples Nacional para IBS e CBS",
+		},
+		Usage: &cbc.Usage{
+			Keys:    []cbc.Key{V1},
+			Schemas: []string{org.ShortSchemaParty},
+		},
+		Values: []*cbc.Definition{
+			{
+				Code: "1",
+				Name: i18n.String{
+					i18n.EN: "IBS and CBS through the Simples Nacional",
+					i18n.PT: "IBS e CBS apurados pelo SN",
+				},
+			},
+			{
+				Code: "2",
+				Name: i18n.String{
+					i18n.EN: "CBS through the Simples Nacional, IBS under the regular regime",
+					i18n.PT: "CBS apurada pelo SN e IBS apurado pelo regime regular",
+				},
+			},
+			{
+				Code: "3",
+				Name: i18n.String{
+					i18n.EN: "IBS and CBS under the regular regime",
+					i18n.PT: "IBS e CBS apurados pelo regime regular",
+				},
+			},
+		},
+		Desc: i18n.String{
+			i18n.EN: here.Doc(`
+				How a supplier opting for the Simples Nacional as ME/EPP pays its IBS and CBS. Code
+				~2~ is for suppliers that exceed the Simples Nacional sublimits.
+
+				Maps to the ~regApIBSCBSSN~ field in the NFS-e national layout.
+			`),
+		},
+		Sources: []*cbc.Source{
+			{
+				Title: i18n.String{
+					i18n.EN: "Technical Note SE/CGNFS-e nº 009 v1.02",
+					i18n.PT: "Nota Técnica SE/CGNFS-e nº 009 v1.02",
+				},
+				URL: "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nt-009-se-cgnfse-v1-02.pdf",
+			},
+			{
+				Title: i18n.String{
+					i18n.EN: "Annex VI - RTC IBS/CBS Layouts and Business Rules v1.04.02",
+					i18n.PT: "Anexo VI - Leiautes e Regras de Negócio RTC IBS/CBS v1.04.02",
+				},
+				URL: "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexovi-leiautesrn_rtc_ibscbs-v1-04-02-nt009.xlsx",
+			},
+		},
+	},
+	{
+		Key: ExtKeySimplesActivity,
+		Name: i18n.String{
+			i18n.EN: "Simples Nacional Activity Code",
+			i18n.PT: "Código da atividade do Simples Nacional",
+		},
+		Usage: &cbc.Usage{
+			Keys:    []cbc.Key{V1},
+			Schemas: []string{org.ShortSchemaItem},
+		},
+		Values: []*cbc.Definition{
+			{
+				Code: "07",
+				Name: i18n.String{
+					i18n.EN: "Services and assignment of rights, use or space subject to ISS, taxed exclusively under Annex III",
+					i18n.PT: "Prestação de serviços, cessão de direitos, de uso ou de espaço com incidência do ISS, tributados exclusivamente pelo Anexo III",
+				},
+			},
+			{
+				Code: "08",
+				Name: i18n.String{
+					i18n.EN: "Accounting services authorised to pay a fixed ISS amount to the municipality - Annex III",
+					i18n.PT: "Prestação de serviços contábeis autorizados a pagar o ISS em valor fixo em guia do Município - Anexo III",
+				},
+			},
+			{
+				Code: "09",
+				Name: i18n.String{
+					i18n.EN: "Services subject to the \"R\" Factor - Annex III or V",
+					i18n.PT: "Prestação de serviços - Sujeitos ao Fator \"R\" - Anexo III ou V",
+				},
+			},
+			{
+				Code: "10",
+				Name: i18n.String{
+					i18n.EN: "Municipal passenger transport by road, metro, rail or water, listed in item 16.01 of LC 116/2003 - Annex III",
+					i18n.PT: "Prestação de serviços de transporte municipal rodoviário, metroviário, ferroviário e aquaviário de passageiros relacionados no subitem 16.01 da lista anexa à LC 116/2003 - Anexo III",
+				},
+			},
+			{
+				Code: "11",
+				Name: i18n.String{
+					i18n.EN: "Rental of movable goods and operations with services, intangibles and rights, including real estate, not subject to ISS - Annex III",
+					i18n.PT: "Locação de bens móveis e operações com serviços, bens imateriais e direitos, inclusive com bens imóveis, sem incidência de ISS - Anexo III",
+				},
+			},
+			{
+				Code: "12",
+				Name: i18n.String{
+					i18n.EN: "Construction services listed in items 7.02 and 7.05 of LC 116/2003 - Annex III",
+					i18n.PT: "Prestação de serviços da área da construção civil relacionados nos subitens 7.02 e 7.05 da lista anexa à LC 116/2003 - Anexo III",
+				},
+			},
+			{
+				Code: "13",
+				Name: i18n.String{
+					i18n.EN: "Construction services listed in items 7.02 and 7.05 of LC 116/2003 - Annex IV",
+					i18n.PT: "Prestação de serviços da área da construção civil relacionados nos subitens 7.02 e 7.05 da lista anexa à LC 116/2003 - Anexo IV",
+				},
+			},
+			{
+				Code: "14",
+				Name: i18n.String{
+					i18n.EN: "Services - Annex IV",
+					i18n.PT: "Prestação de serviços - Anexo IV",
+				},
+			},
+			{
+				Code: "90",
+				Name: i18n.String{
+					i18n.EN: "Non-taxed operations",
+					i18n.PT: "Operações não tributadas",
+				},
+			},
+		},
+		Desc: i18n.String{
+			i18n.EN: here.Doc(`
+				The Simples Nacional activity a service falls under, as defined in Complementary Law
+				123/2006, for suppliers opting for the Simples Nacional as ME/EPP.
+
+				Maps to the ~cAtvSN~ field in the NFS-e national layout.
+			`),
+		},
+		Sources: []*cbc.Source{
+			{
+				Title: i18n.String{
+					i18n.EN: "Technical Note SE/CGNFS-e nº 009 v1.02",
+					i18n.PT: "Nota Técnica SE/CGNFS-e nº 009 v1.02",
+				},
+				URL: "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nt-009-se-cgnfse-v1-02.pdf",
+			},
+			{
+				Title: i18n.String{
+					i18n.EN: "Annex VI - RTC IBS/CBS Layouts and Business Rules v1.04.02",
+					i18n.PT: "Anexo VI - Leiautes e Regras de Negócio RTC IBS/CBS v1.04.02",
+				},
+				URL: "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexovi-leiautesrn_rtc_ibscbs-v1-04-02-nt009.xlsx",
 			},
 		},
 	},

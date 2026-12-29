@@ -21,6 +21,9 @@ func orgItemRules() *rules.Set {
 					ExtKeyTaxClass,
 				),
 			),
+			rules.Assert("03", fmt.Sprintf("item extension '%s' must be a valid code", ExtKeySimplesActivity),
+				tax.ExtensionHasValidCode(ExtKeySimplesActivity),
+			),
 		),
 	)
 }
